@@ -1,0 +1,44 @@
+import math
+
+def is_prime(n):
+    if n < 2: return False
+    if n%2==0:
+        return n==2
+    r = int(math.sqrt(n))
+    for i in range(3, r+1, 2):
+        if n % i == 0:
+            return False
+    return True
+
+def is_product_of_two_distinct_primes(n):
+    if n < 6: return False
+    r = int(math.sqrt(n))
+    for p in range(2, r+1):
+        if n % p == 0:
+            q = n // p
+            if q != p and is_prime(p) and is_prime(q):
+                return True
+    return False
+
+# In phần tử thứ 100 của C (theo thứ tự tăng)
+primes = []
+# sinh primes tới 5000 (dùng sieve nhanh)
+def primes_upto(N):
+    sieve = [True]*(N+1)
+    sieve[0]=sieve[1]=False
+    for i in range(2,int(N**0.5)+1):
+        if sieve[i]:
+            for j in range(i*i, N+1, i):
+                sieve[j]=False
+    return [i for i,ok in enumerate(sieve) if ok]
+
+P = primes_upto(5000)
+products = set()
+for i in range(len(P)):
+    for j in range(i+1, len(P)):
+        prod = P[i]*P[j]
+        if prod > 1000000: break
+        products.add(prod)
+
+L = sorted(products)
+print("Phần tử thứ 100 của C là:", L[99])  # chỉ số 99 => phần tử 100
